@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kitabi Kida - Admin Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+      header {
+        background: linear-gradient(90deg, #212529, #343a40, #495057);
+        color: #f8f9fa;
+        font-size: 38px;
+        font-weight: bold;
+        text-align: left;
+        padding: 15px 10px;
+        border-radius: 0 0 25px 25px;
+        letter-spacing: 2px;
+      }
+      .card {
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+      .btn-dark {
+        background: linear-gradient(90deg, #212529, #495057);
+        border: none;
+      }
+      .btn-dark:hover {
+        background: linear-gradient(90deg, #343a40, #6c757d);
+      }
+      .form-control:focus {
+        border-color: #495057;
+        box-shadow: 0 0 0 0.25rem rgba(73, 80, 87, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+        <div><i class="bi bi-book"></i> Kitabi Kida</div>
+    </header>
+
+    <div class="d-flex justify-content-center align-items-start" style="min-height: 90vh; margin-top: 40px;">
+      <div class="card p-4" style="width: 400px;">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">Login Page</h2>
+          
+          <form id="loginForm" novalidate>
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="inputEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="inputEmail" placeholder="Enter your email" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="inputPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="inputPassword" placeholder="Enter your password" required minlength="6">
+              <div class="invalid-feedback">Password must be at least 6 characters long.</div>
+            </div>
+
+            <!-- Login Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-dark">Login</button>
+            </div>
+          </form>
+
+          <!-- Extra Links -->
+          <p class="text-center mt-3 mb-0">
+            <a href="#" class="text-decoration-none">Forgot Password?</a>
+          </p>
+          <p class="text-center">
+            Don’t have an account? <a href="client-2.html" class="text-decoration-none">Register</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+      // Bootstrap validation
+      (() => {
+        const form = document.getElementById('loginForm');
+        form.addEventListener('submit', function(event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          } else {
+            event.preventDefault();
+            // Redirect if valid
+            window.location.href = 'client-3.html';
+          }
+          form.classList.add('was-validated');
+        }, false);
+      })();
+    </script>
+  </body>
+</html>

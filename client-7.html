@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kitabi Kida</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      /* Header */
+      header {
+        background: linear-gradient(90deg, #212529, #343a40, #495057);
+        color: #f8f9fa;
+        font-size: 42px;
+        font-weight: bold;
+        text-align: left;
+        padding: 20px 10px;
+        border-radius: 0 0 25px 25px;
+        border-bottom: 4px solid #ffc107;
+        letter-spacing: 2px;
+      }
+
+      /* Sidebar */
+      .nav-pills .nav-link {
+        border-radius: 10px;
+        margin-bottom: 10px;
+        font-weight: 500;
+        color: #495057;
+        transition: all 0.3s ease;
+      }
+      .nav-pills .nav-link.active {
+        background: linear-gradient(90deg,#212529, #343a40, #495057 );
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      }
+      .nav-pills .nav-link:hover {
+        background: #e9ecef;
+      }
+
+      /* Card Styling */
+      .card {
+        border-radius: 12px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      }
+
+      /* Iframe */
+      iframe {
+        width: 100%;
+        height: 500px;
+        border: 2px solid #dee2e6;
+        border-radius: 12px;
+        background: #fff;
+        margin-top: 10px;
+      }
+
+      /* Footer */
+      .footer {
+        background: linear-gradient(90deg, #212529, #343a40);
+        color: #f8f9fa;
+        padding: 15px 0;
+        text-align: center;
+        font-weight: 500;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+      }
+
+      /* Alerts */
+      #alertBox {
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+
+    <!-- Header -->
+    <header>
+      <div class="container d-flex align-items-center justify-content-between">
+        <span>Kitabi Kida</span>
+        <!-- Search bar with validation -->
+        <form class="d-flex" onsubmit="return validateSearch()">
+          <input type="text" id="searchInput" class="form-control me-2" placeholder="Search books..." aria-label="Search">
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="container">
+        <div id="alertBox"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container py-5 mb-5">
+      <div class="row">
+
+        <!-- Sidebar Nav -->
+        <div class="col-md-3">
+          <div class="nav flex-column nav-pills shadow-sm p-3 rounded bg-white" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <button class="nav-link active" id="v-pills-home-tab" 
+              data-bs-toggle="pill" data-bs-target="#v-pills-home" 
+              type="button" role="tab" aria-controls="v-pills-home" 
+              aria-selected="true">❤️ Liked Books</button>
+            <button class="nav-link" id="v-pills-profile-tab" 
+              data-bs-toggle="pill" data-bs-target="#v-pills-profile" 
+              type="button" role="tab" aria-controls="v-pills-profile" 
+              aria-selected="false">📖 Current Reading</button>
+            <button class="nav-link" id="v-pills-messages-tab" 
+              data-bs-toggle="pill" data-bs-target="#v-pills-messages" 
+              type="button" role="tab" aria-controls="v-pills-messages" 
+              aria-selected="false">⬇️ Downloaded Books</button>
+          </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="col-md-9">
+          <div class="tab-content" id="v-pills-tabContent">
+            
+            <!-- Liked Books -->
+            <div class="tab-pane fade show active" id="v-pills-home" 
+                 role="tabpanel" aria-labelledby="v-pills-home-tab" tabindex="0">
+              <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                  <h4 class="card-title text-secondary">❤️ Liked Books</h4>
+                  <p class="card-text text-muted">
+                    These are the books you have liked. Click below to load them.
+                  </p>
+                  <a href="#" onclick="return validateLink(this, 'Liked Books')" target="contentFrame" class="btn btn-outline-secondary btn-sm">See Liked Books</a>
+                </div>
+              </div>
+              <iframe name="contentFrame"></iframe>
+            </div>
+
+            <!-- Current Reading -->
+            <div class="tab-pane fade" id="v-pills-profile" 
+                 role="tabpanel" aria-labelledby="v-pills-profile-tab" tabindex="0">
+              <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                  <h4 class="card-title text-secondary">📖 Current Reading</h4>
+                  <p class="card-text text-muted">
+                    These are the books you are currently reading. Click below:
+                  </p>
+                  <a href="client-1.html" onclick="return validateLink(this, 'Current Reading')" target="contentFrame" class="btn btn-outline-secondary btn-sm">See Current Books</a>
+                </div>
+              </div>
+              <iframe name="contentFrame"></iframe>
+            </div>
+
+            <!-- Downloaded -->
+            <div class="tab-pane fade" id="v-pills-messages" 
+                 role="tabpanel" aria-labelledby="v-pills-messages-tab" tabindex="0">
+              <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                  <h4 class="card-title text-secondary">⬇️ Downloaded Books</h4>
+                  <p class="card-text text-muted">
+                    These are the books you have downloaded. Click below:
+                  </p>
+                  <a href="#" onclick="return validateLink(this, 'Downloaded Books')" target="contentFrame" class="btn btn-outline-secondary btn-sm">See Downloaded Books</a>
+                </div>
+              </div>
+              <iframe name="contentFrame"></iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2025 Read - Learn - Enjoy | Designed with ❤️</span>
+        </div>
+    </footer>
+
+    <!-- Validation Script -->
+    <script>
+      // Alert helper
+      function showAlert(message, type) {
+        const alertBox = document.getElementById("alertBox");
+        alertBox.innerHTML = `
+          <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        `;
+      }
+
+      // Search bar validation
+      function validateSearch() {
+        const input = document.getElementById("searchInput").value.trim();
+        if (input === "") {
+          showAlert("Please enter a search term.", "danger");
+          return false;
+        }
+        if (input.length < 3) {
+          showAlert("Search term must be at least 3 characters long.", "warning");
+          return false;
+        }
+        if (!/^[a-zA-Z0-9\s]+$/.test(input)) {
+          showAlert("Invalid characters in search query.", "danger");
+          return false;
+        }
+        showAlert("Searching for: " + input, "success");
+        return false; // prevent reload for demo
+      }
+
+      // Validate links
+      function validateLink(link, section) {
+        const href = link.getAttribute("href");
+        if (!href || href === "#") {
+          showAlert(`No content available for ${section}.`, "warning");
+          return false;
+        }
+        showAlert(`Loading ${section}...`, "info");
+        return true;
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
